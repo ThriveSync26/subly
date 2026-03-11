@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subly — תשכירו בשקט. תשכרו בביטחון.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f9f8f6;
+  --ink: #111111;
+  --mid: #666666;
+  --light: #aaaaaa;
+  --border: #e4e2de;
+  --gold: #b8934a;
+  --gold-bg: #fdf6ec;
+  --white: #ffffff;
+  --radius: 14px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(249,248,246,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+@media(max-width:600px){ nav { padding: 18px 20px; } }
+
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+}
+.logo span { color: var(--gold); }
+
+.nav-right { display: flex; align-items: center; gap: 16px; }
+
+.lang-btn {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mid);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  cursor: pointer;
+  font-family: 'Heebo', sans-serif;
+  transition: .18s;
+  letter-spacing: .5px;
+}
+.lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 120px 40px 80px;
+}
+
+@media(max-width:600px){ .hero { padding: 100px 20px 60px; } }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.dot {
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+  0%,100%{ opacity:1; transform:scale(1); }
+  50%{ opacity:.4; transform:scale(.7); }
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 60px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+h1 em {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: -1px;
+}
+
+.sub {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--mid);
+  font-weight: 300;
+  margin-bottom: 52px;
+  max-width: 480px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 40px;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.04);
+}
+
+.card-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mid);
+  margin-bottom: 16px;
+  letter-spacing: .3px;
+}
+
+/* ── SEGMENTS ── */
+.segs {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+@media(max-width:460px){ .segs { grid-template-columns: 1fr; } }
+
+.seg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: .18s;
+  text-align: center;
+}
+
+.seg:hover {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+}
+
+.seg.on {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  box-shadow: 0 0 0 3px rgba(184,147,74,.12);
+}
+
+.seg .em  { font-size: 22px; line-height: 1; }
+.seg .lbl { font-size: 13px; font-weight: 600; color: var(--ink); }
+.seg .sub-lbl { font-size: 11px; color: var(--light); line-height: 1.4; }
+
+/* ── FORM ── */
+.form-row {
+  display: flex;
+  gap: 8px;
+}
+@media(max-width:440px){ .form-row { flex-direction: column; } }
+
+.email-in {
+  flex: 1;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 15px;
+  color: var(--ink);
+  font-family: 'Heebo', sans-serif;
+  outline: none;
+  direction: ltr;
+  transition: border-color .18s;
+}
+.email-in::placeholder { color: var(--light); }
+.email-in:focus { border-color: var(--gold); }
+.email-in.err { border-color: #d05555; }
+
+.go-btn {
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 13px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Heebo', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .18s;
+  letter-spacing: .3px;
+}
+.go-btn:hover {
+  background: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(184,147,74,.25);
+}
+
+.form-note {
+  font-size: 11.5px;
+  color: var(--light);
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* ── SUCCESS ── */
+.success {
+  display: none;
+  text-align: center;
+  padding: 12px 0;
+}
+.success .big { font-size: 40px; margin-bottom: 12px; }
+.success h3 { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.success p  { font-size: 14px; color: var(--mid); line-height: 1.65; }
+.success .tag {
+  display: inline-block;
+  margin-top: 14px;
+  background: var(--gold-bg);
+  border: 1px solid rgba(184,147,74,.3);
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── TRUST ROW ── */
+.trust-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mid);
+  font-weight: 400;
+}
+
+.trust-item .ico { font-size: 16px; }
+
+/* ── DIVIDER ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 72px 0;
+}
+
+/* ── WHY ── */
+.section {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+@media(max-width:600px){ .section { padding: 0 20px 60px; } }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 40px;
+}
+
+.features { display: flex; flex-direction: column; gap: 0; }
+
+.feat {
+  display: flex;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.feat:last-child { border-bottom: none; }
+
+.feat-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 28px;
+  padding-top: 2px;
+  letter-spacing: 1px;
+}
+
+.feat-body h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  letter-spacing: -.2px;
+}
+
+.feat-body p {
+  font-size: 14px;
+  color: var(--mid);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── STATS ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 72px;
+}
+
+.stat {
+  background: var(--white);
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+}
+
+.stat span {
+  font-size: 12px;
+  color: var(--light);
+  line-height: 1.5;
+  display: block;
+  font-weight: 300;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--light);
+}
+@media(max-width:500px){
+  footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px 20px; }
+}
+footer a { color: var(--gold); text-decoration: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.hero > * {
+  animation: fadeUp .5s ease both;
+}
+.hero > *:nth-child(1){ animation-delay:.05s; }
+.hero > *:nth-child(2){ animation-delay:.12s; }
+.hero > *:nth-child(3){ animation-delay:.18s; }
+.hero > *:nth-child(4){ animation-delay:.24s; }
+.hero > *:nth-child(5){ animation-delay:.30s; }
+.hero > *:nth-child(6){ animation-delay:.36s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Sub<span>ly</span></div>
+  <div class="nav-right">
+    <button class="lang-btn" onclick="toggleLang()" id="lang-btn">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="eyebrow">
+    <span class="dot"></span>
+    <span id="t-badge">בקרוב בישראל</span>
+  </div>
+
+  <h1 id="t-h1">תשכירו בשקט.<br><em>תשכרו בביטחון.</em></h1>
+
+  <p class="sub" id="t-sub">
+    יוצאים לחו"ל? מחפשים דירה לחודשים ספורים?<br>
+    Subly שם אתכם במרכז — ומוודאת שהכל הולך חלק.
+  </p>
+
+  <!-- WAITLIST CARD -->
+  <div class="card">
+    <p class="card-label" id="t-cardlbl">אני מצטרף כ—</p>
+
+    <div class="segs">
+      <button class="seg" onclick="pick(this,'host')">
+        <span class="em">🏠</span>
+        <span class="lbl" id="t-l1">משכיר</span>
+        <span class="sub-lbl" id="t-s1">רוצה לסבלט את הדירה שלי</span>
+      </button>
+      <button class="seg" onclick="pick(this,'tenant')">
+        <span class="em">🔍</span>
+        <span class="lbl" id="t-l2">שוכר</span>
+        <span class="sub-lbl" id="t-s2">מחפש דירה לתקופה קצובה</span>
+      </button>
+      <button class="seg" onclick="pick(this,'owner')">
+        <span class="em">🏢</span>
+        <span class="lbl" id="t-l3">בעל נכסים</span>
+        <span class="sub-lbl" id="t-s3">יש לי כמה דירות</span>
+      </button>
+    </div>
+
+    <div id="form-area">
+      <div class="form-row">
+        <input type="email" class="email-in" id="email" placeholder="your@email.com" onkeydown="if(event.key==='Enter')go()">
+        <button class="go-btn" onclick="go()" id="t-btn">הצטרפו אלינו</button>
+      </div>
+      <p class="form-note" id="t-note">ללא ספאם. עדכון אחד בלבד — ביום ההשקה.</p>
+    </div>
+
+    <div class="success" id="success">
+      <div class="big">✓</div>
+      <h3 id="t-stitle">נרשמת בהצלחה</h3>
+      <p id="t-stxt">נשלח לך הודעה אישית ביום שפותחים.<br>אתה בין הראשונים.</p>
+      <span class="tag" id="success-tag"></span>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div class="trust-row">
+    <div class="trust-item"><span class="ico">💰</span> <span id="t-tr1">הכסף מוגן עד שאתה מרוצה</span></div>
+    <div class="trust-item"><span class="ico">👤</span> <span id="t-tr2">יודעים מי עומד מולך</span></div>
+    <div class="trust-item"><span class="ico">📄</span> <span id="t-tr3">הכל בכתב</span></div>
+  </div>
+
+</section>
+
+<!-- WHY SECTION -->
+<div class="section">
+  <hr class="divider">
+
+  <p class="section-label" id="t-wlbl">למה זה שונה</p>
+
+  <div class="features">
+    <div class="feat">
+      <span class="feat-num">01</span>
+      <div class="feat-body">
+        <h4 id="t-f1h">הכסף שלך מוגן — תמיד</h4>
+        <p id="t-f1p">הכסף לא עובר ישירות בין הצדדים. הוא מוחזק בצד שלישי ומשוחרר רק אחרי שנכנסת לדירה ואמרת שהכל בסדר.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <span class="feat-num">02</span>
+      <div class="feat-body">
+        <h4 id="t-f2h">יודעים מי עומד מולך</h4>
+        <p id="t-f2p">כל משכיר וכל שוכר עובר אימות אישי — תעודת זהות ופנים אמיתיות. בלי פרופילים מזויפים, בלי הפתעות.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <span class="feat-num">03</span>
+      <div class="feat-body">
+        <h4 id="t-f3h">הכל בכתב — חוזה אמיתי</h4>
+        <p id="t-f3p">חוזה שכירות נוצר אוטומטית ונחתם דיגיטלית בעברית. תקף לחלוטין מבחינה משפטית בישראל.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <span class="feat-num">04</span>
+      <div class="feat-body">
+        <h4 id="t-f4h">יש חיות בבית? אין בעיה</h4>
+        <p id="t-f4p">ציין במודעה שיש כלב או חתול. שוכרים שאוהבים חיות יגיעו אליך — בלי הפתעות לאף אחד.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <strong>94K+</strong>
+      <span id="t-st1">מחפשים סאבלט בפייסבוק — ללא הגנה</span>
+    </div>
+    <div class="stat">
+      <strong>0</strong>
+      <span id="t-st2">פלטפורמות בטוחות לסאבלט בישראל היום</span>
+    </div>
+    <div class="stat">
+      <strong>7+</strong>
+      <span id="t-st3">ימים — גמיש לפי הצורך שלך</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Subly</span>
+  <a href="/cdn-cgi/l/email-protection#99f1fcf5f5f6d9eaecfbf5e0b7faf6b7f0f5"><span class="__cf_email__" data-cfemail="6b030e0707042b181e090712450804450207">[email&#160;protected]</span></a>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+var seg = null, isHe = true;
+var T = {
+  he:{
+    badge:'בקרוב בישראל', lang:'EN', dir:'rtl',
+    h1:'תשכירו בשקט.<br><em>תשכרו בביטחון.</em>',
+    sub:'יוצאים לחו"ל? מחפשים דירה לחודשים ספורים?<br>Subly שם אתכם במרכז — ומוודאת שהכל הולך חלק.',
+    cardlbl:'אני מצטרף כ—',
+    l1:'משכיר', s1:'רוצה לסבלט את הדירה שלי',
+    l2:'שוכר',  s2:'מחפש דירה לתקופה קצובה',
+    l3:'בעל נכסים', s3:'יש לי כמה דירות',
+    btn:'הצטרפו אלינו',
+    note:'ללא ספאם. עדכון אחד בלבד — ביום ההשקה.',
+    stitle:'נרשמת בהצלחה',
+    stxt:'נשלח לך הודעה אישית ביום שפותחים.<br>אתה בין הראשונים.',
+    tags:{ host:'🏠 משכיר', tenant:'🔍 שוכר', owner:'🏢 בעל נכסים' },
+    tr1:'הכסף מוגן עד שאתה מרוצה', tr2:'יודעים מי עומד מולך', tr3:'הכל בכתב',
+    wlbl:'למה זה שונה',
+    f1h:'הכסף שלך מוגן — תמיד',
+    f1p:'הכסף לא עובר ישירות בין הצדדים. הוא מוחזק בצד שלישי ומשוחרר רק אחרי שנכנסת לדירה ואמרת שהכל בסדר.',
+    f2h:'יודעים מי עומד מולך',
+    f2p:'כל משכיר וכל שוכר עובר אימות אישי — תעודת זהות ופנים אמיתיות. בלי פרופילים מזויפים.',
+    f3h:'הכל בכתב — חוזה אמיתי',
+    f3p:'חוזה שכירות נוצר אוטומטית ונחתם דיגיטלית בעברית. תקף לחלוטין מבחינה משפטית בישראל.',
+    f4h:'יש חיות בבית? אין בעיה',
+    f4p:'ציין במודעה שיש כלב או חתול. שוכרים שאוהבים חיות יגיעו אליך — בלי הפתעות לאף אחד.',
+    st1:'מחפשים סאבלט בפייסבוק — ללא הגנה',
+    st2:'פלטפורמות בטוחות לסאבלט בישראל היום',
+    st3:'ימים — גמיש לפי הצורך שלך'
+  },
+  en:{
+    badge:'Coming Soon in Israel', lang:'עב', dir:'ltr',
+    h1:'Rent safely.<br><em>Live stress-free.</em>',
+    sub:'Going abroad? Need a place for a few months?<br>Subly puts you first — and makes sure everything goes smoothly.',
+    cardlbl:'I am joining as—',
+    l1:'Landlord', s1:'Want to sublet my apartment',
+    l2:'Tenant',   s2:'Looking for a place for a fixed period',
+    l3:'Property owner', s3:'I have multiple properties',
+    btn:'Join the waitlist',
+    note:'No spam. One email only — on launch day.',
+    stitle:'You\'re on the list',
+    stxt:'We\'ll notify you personally on launch day.<br>You\'re among the first.',
+    tags:{ host:'🏠 Landlord', tenant:'🔍 Tenant', owner:'🏢 Property owner' },
+    tr1:'Your money is protected', tr2:'You know who you\'re dealing with', tr3:'Everything in writing',
+    wlbl:'Why this is different',
+    f1h:'Your money is always protected',
+    f1p:'Funds are held by a third party and released only after you enter the apartment and confirm everything is fine.',
+    f2h:'You know who you\'re dealing with',
+    f2p:'Every landlord and tenant is personally verified — ID and a live selfie. No fake profiles, no surprises.',
+    f3h:'Everything in writing — a real contract',
+    f3p:'A rental contract is automatically generated and digitally signed in English. Fully legally valid in Israel.',
+    f4h:'Pets at home? No problem',
+    f4p:'Mention it in your listing. Tenants who love animals will find you — no surprises for anyone.',
+    st1:'People searching for sublets on Facebook — unprotected',
+    st2:'Secure sublet platforms in Israel today',
+    st3:'Days minimum — flexible to your needs'
+  }
+};
+
+function apply(t){
+  document.documentElement.setAttribute('dir', t.dir);
+  document.documentElement.setAttribute('lang', t.dir==='rtl'?'he':'en');
+  document.getElementById('lang-btn').textContent = t.lang;
+  document.getElementById('t-badge').textContent = t.badge;
+  document.getElementById('t-h1').innerHTML = t.h1;
+  document.getElementById('t-sub').innerHTML = t.sub;
+  document.getElementById('t-cardlbl').textContent = t.cardlbl;
+  document.getElementById('t-l1').textContent = t.l1;
+  document.getElementById('t-s1').textContent = t.s1;
+  document.getElementById('t-l2').textContent = t.l2;
+  document.getElementById('t-s2').textContent = t.s2;
+  document.getElementById('t-l3').textContent = t.l3;
+  document.getElementById('t-s3').textContent = t.s3;
+  document.getElementById('t-btn').textContent = t.btn;
+  document.getElementById('t-note').textContent = t.note;
+  document.getElementById('t-stitle').textContent = t.stitle;
+  document.getElementById('t-stxt').innerHTML = t.stxt;
+  document.getElementById('t-tr1').textContent = t.tr1;
+  document.getElementById('t-tr2').textContent = t.tr2;
+  document.getElementById('t-tr3').textContent = t.tr3;
+  document.getElementById('t-wlbl').textContent = t.wlbl;
+  document.getElementById('t-f1h').textContent = t.f1h;
+  document.getElementById('t-f1p').textContent = t.f1p;
+  document.getElementById('t-f2h').textContent = t.f2h;
+  document.getElementById('t-f2p').textContent = t.f2p;
+  document.getElementById('t-f3h').textContent = t.f3h;
+  document.getElementById('t-f3p').textContent = t.f3p;
+  document.getElementById('t-f4h').textContent = t.f4h;
+  document.getElementById('t-f4p').textContent = t.f4p;
+  document.getElementById('t-st1').textContent = t.st1;
+  document.getElementById('t-st2').textContent = t.st2;
+  document.getElementById('t-st3').textContent = t.st3;
+  if(seg) document.getElementById('success-tag').textContent = t.tags[seg];
+}
+
+function toggleLang(){ isHe=!isHe; apply(isHe?T.he:T.en); }
+
+function pick(btn,type){
+  document.querySelectorAll('.seg').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  seg=type;
+  document.getElementById('email').focus();
+}
+
+function go(){
+  var t=isHe?T.he:T.en;
+  var email=document.getElementById('email').value.trim();
+  if(!seg){
+    document.querySelectorAll('.seg').forEach(function(b){
+      b.style.borderColor='rgba(184,147,74,.7)';
+      setTimeout(function(){ b.style.borderColor=''; },1400);
+    }); return;
+  }
+  if(!email||!email.includes('@')){
+    var i=document.getElementById('email');
+    i.classList.add('err');
+    setTimeout(function(){ i.classList.remove('err'); },1400);
+    return;
+  }
+  document.getElementById('form-area').style.display='none';
